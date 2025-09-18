@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>就農スタイル診断 | 山梨県</title>
+    <meta name="description" content="あなたにぴったりの就農スタイルを診断。山梨県で農業を始めるための第一歩！">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Animations -->
+    <link rel="stylesheet" href="css/animations.css">
+    
+    <style>
+        body { font-family: 'Noto Sans JP', sans-serif; }
+        
+        /* カスタムカラーパレット - 山梨の自然をイメージ */
+        :root {
+            --yamanashi-green: #4ade80;
+            --yamanashi-mountain: #374151;
+            --yamanashi-sky: #3b82f6;
+            --yamanashi-grape: #8b5cf6;
+            --yamanashi-peach: #f97316;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #4ade80 0%, #3b82f6 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .question-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress-bar {
+            transition: width 0.5s ease;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.4s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- ヘッダー -->
+    <header class="gradient-bg text-white py-6 px-4 shadow-lg">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-seedling text-2xl"></i>
+                    <h1 class="text-2xl font-bold">就農スタイル診断</h1>
+                </div>
+                <div class="text-sm">
+                    <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full">山梨県</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="max-w-4xl mx-auto px-4 py-8">
+        
+        <!-- スタートページ -->
+        <div id="start-page" class="fade-in">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-24 h-24 bg-green-100 rounded-full mb-6">
+                    <i class="fas fa-tractor text-4xl text-green-600"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">あなたにぴったりの就農スタイルを見つけよう！</h2>
+                <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                    5つの簡単な質問で、あなたに最適な農業のはじめ方をご提案します。<br>
+                    山梨県で新しいスタートを切る第一歩を踏み出しましょう🌱
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-lg shadow-md card-interactive scroll-fade-in">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-clock text-green-500 text-xl mr-3"></i>
+                        <h3 class="font-semibold text-gray-800">約2分で完了</h3>
+                    </div>
+                    <p class="text-gray-600">簡単な質問に答えるだけで、あなたの理想的な就農スタイルがわかります。</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md card-interactive scroll-fade-in">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-lightbulb text-yellow-500 text-xl mr-3"></i>
+                        <h3 class="font-semibold text-gray-800">個別アドバイス</h3>
+                    </div>
+                    <p class="text-gray-600">診断結果に基づいて、あなたに最適な研修や情報源をご紹介します。</p>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button onclick="startDiagnosis()" class="btn-primary bg-gradient-to-r from-green-500 to-blue-500 text-white px-12 py-4 rounded-full text-lg font-semibold hover:from-green-600 hover:to-blue-600 transform hover:scale-105 transition-all duration-300 shadow-lg focus-ring">
+                    <i class="fas fa-play mr-2"></i>
+                    診断をはじめる
+                </button>
+            </div>
+        </div>
+
+        <!-- 診断ページ -->
+        <div id="diagnosis-page" class="hidden">
+            <!-- プログレスバー -->
+            <div class="mb-8">
+                <div class="flex justify-between text-sm text-gray-600 mb-2">
+                    <span>進行状況</span>
+                    <span id="progress-text">1 / 5</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div id="progress-bar" class="progress-bar progress-animated h-3 rounded-full" style="width: 20%"></div>
+                </div>
+            </div>
+
+            <!-- 質問カード -->
+            <div id="question-container" class="question-card question-card-animated rounded-xl p-8 mb-8 fade-in">
+                <div class="text-center mb-6">
+                    <div id="question-icon" class="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-4">
+                        <i class="fas fa-question text-2xl text-blue-600"></i>
+                    </div>
+                    <h3 id="question-title" class="text-2xl font-bold text-gray-800 mb-2">質問 1</h3>
+                    <p id="question-text" class="text-lg text-gray-700"></p>
+                </div>
+
+                <div class="grid gap-4">
+                    <button id="yes-btn" class="w-full p-4 bg-green-50 border-2 border-green-200 rounded-lg text-green-800 font-semibold hover:bg-green-100 hover:border-green-300 transition-all duration-300 card-hover">
+                        <i class="fas fa-check mr-2"></i>
+                        はい
+                    </button>
+                    <button id="no-btn" class="w-full p-4 bg-red-50 border-2 border-red-200 rounded-lg text-red-800 font-semibold hover:bg-red-100 hover:border-red-300 transition-all duration-300 card-hover">
+                        <i class="fas fa-times mr-2"></i>
+                        いいえ
+                    </button>
+                </div>
+            </div>
+
+            <!-- 戻るボタン -->
+            <div class="text-center">
+                <button id="back-btn" onclick="previousQuestion()" class="text-gray-500 hover:text-gray-700 transition-colors duration-300 hidden">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    前の質問に戻る
+                </button>
+            </div>
+        </div>
+
+        <!-- 結果ページ -->
+        <div id="result-page" class="hidden fade-in">
+            <div class="text-center mb-8">
+                <div id="result-icon" class="inline-flex items-center justify-center w-24 h-24 bg-green-100 rounded-full mb-6">
+                    <i class="fas fa-trophy text-4xl text-green-600"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">診断完了！</h2>
+                <div id="result-type" class="inline-block bg-gradient-to-r from-green-500 to-blue-500 text-white px-6 py-2 rounded-full text-lg font-semibold mb-4"></div>
+            </div>
+
+            <div class="bg-white p-8 rounded-xl shadow-lg mb-8">
+                <div id="result-content">
+                    <!-- 結果の詳細がここに動的に表示される -->
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button onclick="restartDiagnosis()" class="bg-gray-500 text-white px-8 py-3 rounded-lg font-semibold hover:bg-gray-600 transition-colors duration-300 mr-4">
+                    <i class="fas fa-redo mr-2"></i>
+                    もう一度診断する
+                </button>
+                <a href="#contact" class="bg-gradient-to-r from-green-500 to-blue-500 text-white px-8 py-3 rounded-lg font-semibold hover:from-green-600 hover:to-blue-600 transition-all duration-300 inline-block">
+                    <i class="fas fa-phone mr-2"></i>
+                    相談窓口へ
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-gray-800 text-white py-8 px-4 mt-16">
+        <div class="max-w-4xl mx-auto">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h4 class="font-semibold mb-4 text-green-400">就農支援情報</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-green-400 transition-colors">山梨県農業の特徴</a></li>
+                        <li><a href="#" class="hover:text-green-400 transition-colors">チャレンジ農業体験</a></li>
+                        <li><a href="#" class="hover:text-green-400 transition-colors">やまなしあぐりゼミナール</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4 text-green-400">研修・相談</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-green-400 transition-colors">就農トレーニング塾</a></li>
+                        <li><a href="#" class="hover:text-green-400 transition-colors">オンライン就農座談会</a></li>
+                        <li><a href="#" class="hover:text-green-400 transition-colors">新規就農相談会</a></li>
+                    </ul>
+                </div>
+                <div id="contact">
+                    <h4 class="font-semibold mb-4 text-green-400">お問い合わせ</h4>
+                    <p class="text-sm mb-2">山梨県農政部</p>
+                    <p class="text-sm">新規就農相談窓口</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-sm">
+                <p>&copy; 2024 山梨県農政部 就農スタイル診断</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/interactions.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
